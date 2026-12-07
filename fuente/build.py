@@ -20,12 +20,18 @@ pub=os.environ.get('PUBLIC_URL','https://raveholding.github.io/'+('AlmacenRAVE/'
 import datetime
 if KINI: pub=os.environ.get('PUBLIC_URL','https://raveholding.github.io/KiniDistribuidoraDemo/')
 if PROFILE=='v3': pub=os.environ.get('PUBLIC_URL','https://raveholding.github.io/raveV3/')
-# V27.1 · gym = demo genérica de gimnasios (SVBDemoGimnasios) · nc = entrenador personal Nahuel Cornu (MovimientoInteligenteNC)
-if PROFILE=='gym': pub=os.environ.get('PUBLIC_URL','https://raveholding.github.io/SVBDemoGimnasios/')
+# V27.1 · gym = demo genérica de gimnasios (VB-Demo-Gim.Club) · nc = entrenador personal Nahuel Cornu (MovimientoInteligenteNC)
+if PROFILE=='gym': pub=os.environ.get('PUBLIC_URL','https://raveholding.github.io/VB-Demo-Gim.Club/')
 if PROFILE=='nc': pub=os.environ.get('PUBLIC_URL','https://raveholding.github.io/MovimientoInteligenteNC/')
 build={'ver':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M')+' UTC','variant':V,'db':'rave-almacenrave-v1' if V=='cliente' else {'kini':'rave-kini-demo-v2','solo':'rave-solo-demo-v1','v3':'rave-v3-demo-v2','gym':'rave-gym-demo-v1','nc':'rave-nc-mi-v1'}.get(PROFILE,'rave-cliente-v3'),'publicUrl':pub}
 if PROFILE: build['profile']=PROFILE
 cfg='<script>window.RAVE_BUILD=%s;window.RAVE_CLOUD=%s;</script>\n'%(json.dumps(build),json.dumps({'url':url,'key':key,'slug':slug}))
+# V27.6 aislar: cada demo usa sus propios nombres de datos, canales y caché del celular
+if V=='demo': cfg=cfg.replace('</script>',"(function(){/* V27.6 · Cada demo guarda lo suyo: todas comparten raveholding.github.io y sin esto se mezclan datos entre demos (y con un sistema real abierto en el mismo navegador). */var B=window.RAVE_BUILD;if(!B||B.variant!=='demo'||window.__vbNS)return;var ns=window.__vbNS=B.db+'|';try{var S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem,P=function(st,x){x=String(x);return st===window.localStorage&&x.indexOf(ns)!==0?ns+x:x};S.getItem=function(x){return g.call(this,P(this,x))};S.setItem=function(x,v){return s.call(this,P(this,x),v)};S.removeItem=function(x){return r.call(this,P(this,x))};}catch(e){}try{var I=window.indexedDB,o=I.open.bind(I),d=I.deleteDatabase.bind(I),N=function(n){n=String(n);return n===B.db||n.indexOf(ns)===0?n:ns+n};I.open=function(n,v){return v===undefined?o(N(n)):o(N(n),v)};I.deleteDatabase=function(n){return d(N(n))};}catch(e){}try{var BC=window.BroadcastChannel;if(BC){var W=function(n){return new BC(ns+n)};W.prototype=BC.prototype;window.BroadcastChannel=W;}}catch(e){}})();"+'</script>',1)
+# V27.6 reiniciar: botón «Reiniciar demo» en el ingreso y al pie del menú
+if V=='demo': cfg=cfg.replace('</script>','(function(){/* V27.6 · Reiniciar demo: borra SÓLO lo de esta demo (sus datos del navegador, su base y la de tarjetas) y recarga con los ejemplos frescos, fechados hoy. */\nvar B=window.RAVE_BUILD;if(!B||B.variant!==\'demo\'||window.vbDemoReset)return;var ns=B.db+\'|\';\nwindow.vbDemoReset=function(sinPreguntar){\n var go=function(){try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(ns)===0)ks.push(k);}ks.forEach(function(k){localStorage.removeItem(k);});}catch(e){}\n  try{sessionStorage.clear();}catch(e){}\n  var n=0,fin=function(){if(++n<2)return;location.replace(location.pathname+\'#acceso\');setTimeout(function(){location.reload();},50);};\n  [B.db,\'rave-card\'].forEach(function(db){try{var r=indexedDB.deleteDatabase(db);r.onsuccess=r.onerror=r.onblocked=fin;}catch(e){fin();}});setTimeout(function(){n=1;fin();},1500);};\n if(sinPreguntar)return go();\n var msg=\'Se borra todo lo que se cargó en esta demo en este navegador (ventas, clientes, cambios y configuración) y vuelven los datos de ejemplo, fechados hoy. Las otras demos no se tocan.\';\n if(typeof confirmBox===\'function\')confirmBox(\'Reiniciar la demo\',msg,go,\'Reiniciar\');else if(window.confirm(\'Reiniciar la demo\\n\\n\'+msg))go();};\nvar css=\'.vb-rst{display:inline-flex;align-items:center;gap:.4rem;font:inherit;font-size:.85rem;padding:.55rem .9rem;border-radius:10px;border:1px dashed currentColor;background:transparent;color:inherit;opacity:.85;cursor:pointer}.vb-rst:hover{opacity:1}#side .vb-rst{margin:1rem .8rem 1.4rem;width:calc(100% - 1.6rem);justify-content:center}.vb-rst-login{display:flex;justify-content:center;margin:1.2rem 0 .4rem}\';\nvar poner=function(){if(!document.getElementById(\'vb-rst-css\')){var st=document.createElement(\'style\');st.id=\'vb-rst-css\';st.textContent=css;(document.head||document.documentElement).appendChild(st);}\n var side=document.getElementById(\'side\');if(side&&!side.querySelector(\'.vb-rst\')){var b=document.createElement(\'button\');b.type=\'button\';b.className=\'vb-rst\';b.textContent=\'↺ Reiniciar demo\';b.onclick=function(){window.vbDemoReset();};side.appendChild(b);}\n var box=document.querySelector(\'#login .lbox\')||((document.getElementById(\'lp\')||document.getElementById(\'pin\')||{}).parentElement);if(box&&box.nodeType===1&&!box.querySelector(\'.vb-rst-login\')){var w=document.createElement(\'div\');w.className=\'vb-rst-login\';w.innerHTML=\'<button type="button" class="vb-rst">↺ Reiniciar demo (dejarla como nueva)</button>\';w.firstChild.onclick=function(){window.vbDemoReset();};var ref=[].slice.call(box.querySelectorAll(\'p\')).find(function(p){return /Olvidaste/.test(p.textContent);});if(ref)ref.parentElement.insertBefore(w,ref.nextSibling);else box.appendChild(w);}};\nvar mo=new MutationObserver(function(){poner();});var arr=function(){poner();mo.observe(document.body,{childList:true,subtree:true});};\nif(document.body)arr();else document.addEventListener(\'DOMContentLoaded\',arr);})();'+'</script>',1)
+# V27.11 al día: versión nueva publicada → la demo arranca limpia con los ejemplos nuevos
+if V=='demo': cfg=cfg.replace('</script>',"(function(){/* V27.11 · demo siempre al día: si se publicó una versión nueva, se borran SÓLO los datos de esta demo guardados en el navegador y arranca con los ejemplos de la versión nueva */var B=window.RAVE_BUILD;if(!B||B.variant!=='demo'||!window.__vbNS)return;var ns=window.__vbNS,k='__build',cur=String(B.ver||'');try{if(localStorage.getItem(k)===cur)return;var ks=[];for(var i=0;i<localStorage.length;i++){var x=localStorage.key(i);if(x&&x.indexOf(ns)===0)ks.push(x);}ks.forEach(function(x){localStorage.removeItem(x);});try{sessionStorage.clear();}catch(e){}try{indexedDB.deleteDatabase(B.db);indexedDB.deleteDatabase('rave-card');}catch(e){}localStorage.setItem(k,cur);}catch(e){}})();"+'</script>',1)
 head=B('p1-head.html')
 head=head.replace("connect-src 'none'","connect-src "+((url+' ') if url else '')+"https://ntfy.sh https://nominatim.openstreetmap.org").replace("img-src data: blob:","img-src 'self' data: blob: https://ntfy.sh")  # V26.68: portero SeguridadRave (avisos por ntfy y foto del timbre)
 if V=='cliente':
@@ -40,12 +46,23 @@ if V=='cliente':
          '<meta property="og:locale" content="es_AR">\n<script type="application/ld+json">%s</script>')%(seo_t,seo_d,pub,seo_t,seo_d,pub,json.dumps(ld,ensure_ascii=False))
     head=head.replace('<title>Sistema RAVE · Almacén y Licorería RAVE — Demo</title>',seo)
 head=head.replace('<style>',cfg+'<style>',1)
-parts=['p2-core.js','p2b-sort.js','p2c-ux.js','p3-ops.js','p3b-pos.js','p3p-payadj.js','p3n-posquick.js','p3c-cash.js','p3q-cortes.js','p3f-transfers.js','p3g-paydetail.js','p3h-expediente.js','p3i-rubcash.js','p3j-combos.js','p3k-owner.js','p3l-kini.js','p3o-solo.js','p3m-payacc.js','p3d-assist.js','p3e-saledetail.js','p3r-oper.js','p6-loyalty.js','p6c-custadmin.js','p6d-cardportable.js','p6e-wallet.js','p6b-wholesale.js','p6f-credito.js','p6g-wacliente.js','p6h-fidel.js','p6i-fiscal.js','p6j-crm.js','p6k-sellonfc.js','p4-mods.js','p4f-rrhh.js','p4c-compras.js','p4d-compras-ui.js','p4e-factura.js','p4b-online.js','p7a-dash.js','p7b-charts.js','p7c-scale.js','p7-devices.js','p7d-nfc.js','p8-legal.js','p9-cloud.js','p9b-arca.js','p9c-tiendanube.js','p11-portero.js','p12-app.js','p13-reparto.js','p14-clubapp.js','p15-canales.js','p5c-menusec.js','p5b-store.js','p5d-cscreen.js','p5-menu-boot.js']
+parts=['p2-core.js','p2b-sort.js','p2c-ux.js','p2e-movil.js','p3-ops.js','p3b-pos.js','p3p-payadj.js','p3n-posquick.js','p3c-cash.js','p3q-cortes.js','p3f-transfers.js','p3g-paydetail.js','p3h-expediente.js','p3i-rubcash.js','p3j-combos.js','p3k-owner.js','p3l-kini.js','p3o-solo.js','p3m-payacc.js','p3d-assist.js','p3e-saledetail.js','p3r-oper.js','p6-loyalty.js','p6c-custadmin.js','p6d-cardportable.js','p6e-wallet.js','p6b-wholesale.js','p6f-credito.js','p6g-wacliente.js','p6h-fidel.js','p6i-fiscal.js','p6j-crm.js','p6k-sellonfc.js','p4-mods.js','p4f-rrhh.js','p4c-compras.js','p4d-compras-ui.js','p4e-factura.js','p4b-online.js','p7a-dash.js','p7b-charts.js','p7c-scale.js','p7-devices.js','p7d-nfc.js','p8-legal.js','p9-cloud.js','p9b-arca.js','p9c-tiendanube.js','p11-portero.js','p12-app.js','p13-reparto.js','p14-clubapp.js','p15-canales.js','p5c-menusec.js','p5b-store.js','p5d-cscreen.js','p5-menu-boot.js']
 parts=[p for p in parts if os.path.exists(p)]
+# V27.28 · kit CRUD (editar, borrar con deshacer, selección múltiple), al final (puerto desde AlmacenRAVE)
+if os.path.exists('p29-crud.js'): parts.append('p29-crud.js')
+# V27.26 · Preventistas y rutas (puerto desde AlmacenRAVE)
+if os.path.exists('p27-prv-pro.js') and 'p4d-compras-ui.js' in parts: parts.insert(parts.index('p4e-factura.js' if 'p4e-factura.js' in parts else 'p4d-compras-ui.js')+1,'p27-prv-pro.js')
+# V27.25 · Atención al cliente: Hoy, Agenda y Pipeline (puerto desde AlmacenRAVE)
+if os.path.exists('p26-crm-pro.js') and 'p6j-crm.js' in parts and 'p5c-menusec.js' in parts: parts.insert(parts.index('p5c-menusec.js'),'p26-crm-pro.js')
 if PROFILE in('gym','nc'): parts.insert(parts.index('p5c-menusec.js'),'p11-gym.js')
+# V27.30 · rubros del gimnasio (palabras, menú, clases y app por rubro) y módulo Academias
+if PROFILE=='gym' and os.path.exists('p11e-rubros.js'): parts.insert(parts.index('p11-gym.js')+1,'p11e-rubros.js')
 # V26.37 · Centro Inteligente (p10-centro.js): módulo aislado.
 # V26.40: aprobado por el dueño para Almacén RAVE (apagado por defecto; lo activa el administrador). Kini no lo lleva salvo CI=1.
 # raveV2 (solo) y Kini no llevan el Centro Inteligente: es de raveV3 y de Almacén RAVE (apagado)
+# V27.45 · estética Vincular Business (barra en secciones con íconos, botones grandes, cierres de ejemplo, sin Finanzas)
+if PROFILE in('gym','nc') and os.path.exists('p11v-vbnuevo.js'):
+    i=parts.index('p5-menu-boot.js');parts[i:i]=['p11v-cfg.js','p11v-vbnuevo.js']
 if (V in ('demo','cliente') and PROFILE not in('kini','solo','gym','nc')) or os.environ.get('CI')=='1': parts.append('p10-centro.js')
 # V26.42 · Equipo SVB R2AVE (p10b-r2ave.js): extensión del Centro Inteligente SÓLO para la demo raveV2 hasta que el dueño
 # apruebe la demostración. El cliente (Almacén RAVE) y Kini NO la llevan; con R2AVE=1 se fuerza (pruebas).
@@ -55,6 +72,13 @@ if ('p10-centro.js' in parts and (PROFILE=='v3' or V=='cliente') and os.environ.
 # V26.52 · R2AVE en Telegram (p10d-telegram.js, prompt 4.35): Almacén RAVE (real, con la nube) y raveV3 (demo simulada). Kini y raveV2 no.
 if os.path.exists('p10d-telegram.js') and ((V=='cliente' or PROFILE=='v3') and os.environ.get('TG','1')!='0' or os.environ.get('TG')=='1'): parts.append('p10d-telegram.js')
 import base64
+
+def tk_uri(svg):
+    # V27.6 · logo del ticket en negro sobre blanco: en la impresora térmica un fondo oscuro sale como un bloque negro
+    t=re.sub(r'<rect width="320" height="180" rx="22" fill="#[0-9a-fA-F]{3,6}"/>','@@FONDO@@',svg,count=1)
+    t=re.sub(r'(stroke|fill)="#[0-9a-fA-F]{3,6}"',lambda m:m.group(1)+'="#000000"',t)
+    t=t.replace('@@FONDO@@','<rect width="320" height="180" fill="#ffffff"/>')
+    return 'data:image/svg+xml;base64,'+base64.b64encode(t.encode()).decode()
 def kini_brand(h):
     # Marca de la demo Kini: logo y colores (se reemplazan con los del cliente cuando lleguen); los créditos de Vincular Business no se tocan
     lg=os.environ.get('KINI_LOGO','assets/kini-logo.webp')
@@ -97,7 +121,7 @@ def solo_brand(h,v3=False):
     svg='<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><rect width="320" height="180" rx="22" fill="%s"/><text x="160" y="92" font-family="Arial,Helvetica,sans-serif" font-size="%s" font-weight="700" fill="#ffffff" text-anchor="middle">%s</text><text x="160" y="136" font-family="Arial,Helvetica,sans-serif" font-size="20" letter-spacing="4" fill="%s" text-anchor="middle">%s</text></svg>'%(c1,fs,NMU,lt,TAG)
     uri='data:image/svg+xml;base64,'+base64.b64encode(svg.encode()).decode()
     h=re.sub(r'const LOGO_MENU="[^"]*"','const LOGO_MENU="%s"'%uri,h,count=1)
-    h=re.sub(r'const LOGO_TICKET="[^"]*"','const LOGO_TICKET="%s"'%uri,h,count=1)
+    h=re.sub(r'const LOGO_TICKET="[^"]*"','const LOGO_TICKET="%s"'%(uri if nc else tk_uri(svg)),h,count=1)
     h=h.replace('--ink:#242220;','--ink:%s;'%c1,1).replace('--gold:#c9963e;','--gold:%s;'%c2,1).replace('--gold2:#a87a28;','--gold2:%s;'%c3,1)
     h=h.replace('style="width:48px;height:27px;object-fit:cover;border-radius:6px"','style="width:48px;height:27px;object-fit:contain;border-radius:6px"')
     h=h.replace('Sistema RAVE','Sistema VB').replace('alt="RAVE"','alt="%s"'%NM)
@@ -137,10 +161,10 @@ def gym_brand(h,nc=False):
         fonts='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">'
         theme=GYM_THEME; tkey='rave.theme.gym'
     h=re.sub(r'const LOGO_MENU="[^"]*"','const LOGO_MENU="%s"'%uri,h,count=1)
-    h=re.sub(r'const LOGO_TICKET="[^"]*"','const LOGO_TICKET="%s"'%uri,h,count=1)
+    h=re.sub(r'const LOGO_TICKET="[^"]*"','const LOGO_TICKET="%s"'%(uri if nc else tk_uri(svg)),h,count=1)
     h=h.replace('--ink:#242220;','--ink:%s;'%c1,1).replace('--gold:#c9963e;','--gold:%s;'%c2,1).replace('--gold2:#a87a28;','--gold2:%s;'%c3,1)
     h=h.replace('style="width:48px;height:27px;object-fit:cover;border-radius:6px"','style="width:40px;height:40px;object-fit:%s;border-radius:10px"'%('cover' if nc else 'contain'))
-    h=h.replace('<span>Sistema RAVE</span></a>','<span>%s</span></a>'%NM,1)
+    h=h.replace('<span>Sistema RAVE</span></a>',('<span>%s</span></a>'%NM) if nc else '<span>${esc((S.tenant&&S.tenant.name)||"%s")}</span></a>'%NM,1)
     h=h.replace('Sistema RAVE','Sistema VB').replace('alt="RAVE"','alt="%s"'%NM)
     h=re.sub(r'<title>[^<]*</title>','<title>%s · %s</title>'%(NM,'Entrenamiento personalizado · Nahuel Cornu' if nc else 'Sistema VB para gimnasios · demo'),h,count=1)
     h=h.replace('<title>',fonts+'\n<title>',1)
@@ -201,6 +225,8 @@ P.removeItem=function(k){ri.call(this,k);if(this===window.localStorage&&rd(k)!==
           BODYBG='radial-gradient(620px 480px at 10% 0%,rgba(61,224,197,.16),transparent 70%),radial-gradient(620px 520px at 95% 30%,rgba(255,106,169,.12),transparent 70%),#060b21' if nc else '#0a0a0a',
           FONTS='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+('Fraunces:wght@600;700;800&family=Jost:wght@400;500;600' if nc else 'Poppins:wght@400;500;600;700;800')+'&display=swap">')
         for a,b in V.items(): doc=doc.replace('__'+a+'__',b)
+        kit=os.path.join(os.path.dirname(os.path.abspath(__file__)),'capa-gimnasio','vb-kit.js')
+        if os.path.exists(kit): doc=doc.replace('/*VBKIT*/',open(kit).read()) # V29.6 · kit de tienda: chat, envío con seguimiento y «Mi cuenta»
         h=h[:k]+json.dumps(doc).replace('</','<\\/')+h[e:]
     if nc:
         h=h.replace("'<span class=\"demo-b\">DEMO DE EVALUACIÓN</span>'","''")
@@ -265,6 +291,9 @@ html[data-theme=dark] #toast div:not(.e):not(.gp-undo){background:rgba(24,24,27,
 GYM_THEME='''html[data-theme=dark]{--ink:#fafafa;--bg:#09090b;--card:rgba(24,24,27,.72);--line:#27272a;--mut:#a1a1aa;--selbg:#2a3312;--gold:#c6f135;--gold2:#c6f135;--okbg:#18301c;--ok:#7ee28f}
 html{--gold:#c6f135}html:not([data-theme=dark]){--gold2:#5b7a00}
 #side,html[data-theme=dark] #side{background:#0c0c0e!important;border-right:1px solid #1f1f23}
+/* V29.4 · retoques visuales: PedidosYa no aplica a un gimnasio (sigue disponible con Ctrl + K); tableros de 8 indicadores en 2 filas de 4 */
+#side a[data-ux=pedidos]{display:none}
+@media (min-width:900px){.grid.g4:has(> .kpi:nth-child(8):last-child){grid-template-columns:repeat(4,1fr)}}
 #side a{border-radius:12px}#side a.on,#side a.on:hover{background:var(--gold)!important;color:#000!important}
 .ux-pos-btn{box-shadow:0 6px 18px rgba(198,241,53,.22)!important}
 html[data-theme=dark] #top{background:rgba(9,9,11,.82)!important;border-color:#27272a!important;backdrop-filter:blur(12px)}
@@ -322,7 +351,7 @@ def pwa_files(d):
     m2=dict(base,id='./?app=club',name=APPN[2],short_name=APPN[2][:12],description='Tu tarjeta del Club, beneficios, pedidos y contacto con el local.',start_url='./#mitarjeta',orientation='portrait',categories=['shopping','lifestyle'])
     json.dump(m1,open(os.path.join(d,'app.webmanifest'),'w',encoding='utf8'),ensure_ascii=False,indent=1)
     json.dump(m2,open(os.path.join(d,'club.webmanifest'),'w',encoding='utf8'),ensure_ascii=False,indent=1)
-    sw=open('pwa-sw.js',encoding='utf8').read().replace('__VER__',build['ver']+' '+V)
+    sw=open('pwa-sw.js',encoding='utf8').read().replace('__NS__',build['db']).replace('__VER__',build['ver']+' '+V)
     open(os.path.join(d,'sw.js'),'w',encoding='utf8').write(sw)
 open(out,'w',encoding='utf8').write(html)
 _gd=os.path.dirname(os.path.abspath(out))

@@ -21,11 +21,13 @@ Además: caja, inventario, Club de clientes, Atención al cliente, Recursos Huma
 
 ## Límites
 
-- Sin nube por ahora: los datos quedan en el navegador de este equipo. Hacé respaldos en Sistema › Importar / Exportar.
+- Sin nube: el sistema se entrega sin Supabase (el código de sincronización queda apagado y la entrada «Nube» oculta). Los datos quedan en el navegador de este equipo. Hacé respaldos en Sistema › Importar / Exportar.
 - El link de pago es fijo; el pago se confirma cobrando la cuota en Vender.
 - WhatsApp asistido: cada mensaje lo envía una persona.
 
 ## Código
+
+**V29.7 (2026-12-06):** base alineada con la demo de gimnasios actual (V27.x): barra por secciones con íconos, «¿Qué querés hacer?», paneles y botones grandes, vista de celular con barra inferior, kit de edición y borrado con deshacer, Atención al cliente con Hoy, Agenda y Pipeline, rediseño de Inventario, Caja y Mermas, Vender con fotos, canchas/turnos, tienda y «Mi cuenta», videos de ejercicios ampliados. Mantiene la marca de Movimiento Inteligente. Sin nube.
 
 **V29.1 (2026-11-13):** base Sistema VB V26.71 completa (centro de canales con un clic en Atención al cliente, cobros digitales compactos), panel de negocio ordenado en el celular, cabecera no fija en móvil, app instalable con la marca propia y sin módulos de reparto.
 
