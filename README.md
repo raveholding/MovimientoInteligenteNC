@@ -3,7 +3,7 @@
 Sistema de gestión de **Movimiento Inteligente**, entrenamiento personalizado de Nahuel Cornu, sobre **Sistema Vincular Business** (base de un solo dueño, igual que raveV2) con el módulo **Entrenamiento**.
 
 - Menú público con los planes: `/` · Acceso: `/#acceso`
-- Usuarios iniciales: ADMIN 1234 · Supervisor 1111 · Mostrador 0000 · Entrenador 2468. **Cambiá los PIN** en Sistema › Usuarios y permisos.
+- **Un solo usuario:** la primera vez que se abre, Nahuel crea su cuenta (nombre, correo de Gmail y PIN de 4 a 6 números) y recibe un código de recuperación que se muestra una sola vez. No hay usuarios ni PIN de fábrica. Si olvida el PIN: «Olvidé mi PIN» con su Gmail y el código. Los datos quedan en ese equipo (sin nube): hacer respaldos en Sistema › Importar / Exportar.
 - App del alumno: `/socio.html` (cada alumno recibe la suya por WhatsApp desde su ficha)
 
 Trae **alumnos, cobros y rutinas de ejemplo** para verlo funcionando. Se borran desde Sistema › Configuración › Datos de la demo, y los planes y precios se ajustan en Entrenamiento › Planes.
@@ -26,6 +26,8 @@ Además: caja, inventario, Club de clientes, Atención al cliente, Recursos Huma
 - WhatsApp asistido: cada mensaje lo envía una persona.
 
 ## Código
+
+**V29.8 (2026-12-06):** cuenta única con Gmail y PIN propio (`fuente/p11n-cuenta.js`); se quitaron de este sistema las funciones de demo (reiniciar, borrado automático al actualizar, usuarios de prueba), para que una actualización nunca borre los datos del cliente.
 
 **V29.7 (2026-12-06):** base alineada con la demo de gimnasios actual (V27.x): barra por secciones con íconos, «¿Qué querés hacer?», paneles y botones grandes, vista de celular con barra inferior, kit de edición y borrado con deshacer, Atención al cliente con Hoy, Agenda y Pipeline, rediseño de Inventario, Caja y Mermas, Vender con fotos, canchas/turnos, tienda y «Mi cuenta», videos de ejercicios ampliados. Mantiene la marca de Movimiento Inteligente. Sin nube.
 
