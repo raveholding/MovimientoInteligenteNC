@@ -52,4 +52,5 @@ Para la tablet o el celular de la entrada. Se abre desde Gimnasio › Acceso ›
 ## Mejoras de Vincular Business (24/12/2026)
 - Al marcar un artículo (toque, buscador o lector) el sistema pasa **siempre directo a la cantidad**; con Enter vuelve al buscador. En el celular aparece la barra de cantidad con − y +.
 - Menú lateral que se pliega solo o queda fijo, y barra superior con botones parejos. No cambia funciones ni datos.
-- Es una capa al final de `index.html` (`<script id="vb-mejoras">`). **Después de cada armado** hay que volver a aplicarla: `python3 <AlmacenRAVE>/tools/mejoras/inyectar.py index.html` (repetible).
+- Es una capa al final de `index.html` (`<script id="vb-mejoras">`). **Después de cada armado** hay que volver a aplicarla: `python3 <AlmacenRAVE>/tools/mejoras/inyectar.py index.html --asistente` (repetible).
+- 25/12/2026: asistente inteligente completo de Vincular Business (avisos, voz con Alt + V y cambio de precios con confirmación). Se ajusta en Configuración → Asistente inteligente.
