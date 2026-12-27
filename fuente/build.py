@@ -346,6 +346,10 @@ def pwa_files(d):
         return im
     for n in (180,192,512):icon(n).save(os.path.join(d,'app-%d.png'%n),optimize=True)
     icon(512,True).save(os.path.join(d,'app-512m.png'),optimize=True)
+    # Ícono propio del cliente (estándar de Vincular Business)
+    if os.path.exists('assets/pwa/app-512.png'):
+        import shutil
+        for n in('180','192','512','512m'):shutil.copy('assets/pwa/app-%s.png'%n,os.path.join(d,'app-%s.png'%n))
     ic=[{'src':'app-192.png','sizes':'192x192','type':'image/png'},{'src':'app-512.png','sizes':'512x512','type':'image/png'},{'src':'app-512m.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]
     base={'lang':'es-AR','dir':'ltr','display':'standalone','display_override':['standalone','minimal-ui'],'background_color':'#242220','theme_color':'#242220','scope':'./','icons':ic}
     m1=dict(base,id='./?app=sistema',name=APPN[0]+' · Sistema',short_name=APPN[1],description='Sistema de gestión: ventas, caja, stock, clientes, reparto y seguridad.',start_url='./#acceso',orientation='any',categories=['business','productivity'],
@@ -364,7 +368,7 @@ if PROFILE in('gym','nc'):
     if _old is not None: open(_sw,'w',encoding='utf8').write(_old)
     from PIL import Image
     _src=os.path.join(_gd,'icon-512.png')
-    if os.path.exists(_src):
+    if os.path.exists(_src) and not os.path.exists('assets/pwa/app-512.png'):  # con ícono propio, vale ese
         _im=Image.open(_src).convert('RGB')
         for n in (180,192,512):_im.resize((n,n),Image.LANCZOS).save(os.path.join(_gd,'app-%d.png'%n),optimize=True)
         _bg=_im.getpixel((3,3));_m=Image.new('RGB',(512,512),_bg);_s=_im.resize((400,400),Image.LANCZOS);_m.paste(_s,(56,56));_m.save(os.path.join(_gd,'app-512m.png'),optimize=True)

@@ -46,7 +46,7 @@ if PROFILE in('gym','nc'):
     if _old is not None: open(_sw,'w',encoding='utf8').write(_old)
     from PIL import Image
     _src=os.path.join(_gd,'icon-512.png')
-    if os.path.exists(_src):
+    if os.path.exists(_src) and not os.path.exists('assets/pwa/app-512.png'):  # con ícono propio, vale ese
         _im=Image.open(_src).convert('RGB')
         for n in (180,192,512):_im.resize((n,n),Image.LANCZOS).save(os.path.join(_gd,'app-%d.png'%n),optimize=True)
         _bg=_im.getpixel((3,3));_m=Image.new('RGB',(512,512),_bg);_s=_im.resize((400,400),Image.LANCZOS);_m.paste(_s,(56,56));_m.save(os.path.join(_gd,'app-512m.png'),optimize=True)
