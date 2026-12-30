@@ -27,17 +27,17 @@ Además: caja, inventario, Club de clientes, Atención al cliente, Recursos Huma
 
 ## Código
 
-**V29.8 (2026-12-06):** cuenta única con Gmail y PIN propio (`fuente/p11n-cuenta.js`); se quitaron de este sistema las funciones de demo (reiniciar, borrado automático al actualizar, usuarios de prueba), para que una actualización nunca borre los datos del cliente.
+**06/12/2026:** cuenta única con Gmail y PIN propio (`fuente/p11n-cuenta.js`); se quitaron de este sistema las funciones de demo (reiniciar, borrado automático al actualizar, usuarios de prueba), para que una actualización nunca borre los datos del cliente.
 
-**V29.7 (2026-12-06):** base alineada con la demo de gimnasios actual (V27.x): barra por secciones con íconos, «¿Qué querés hacer?», paneles y botones grandes, vista de celular con barra inferior, kit de edición y borrado con deshacer, Atención al cliente con Hoy, Agenda y Pipeline, rediseño de Inventario, Caja y Mermas, Vender con fotos, canchas/turnos, tienda y «Mi cuenta», videos de ejercicios ampliados. Mantiene la marca de Movimiento Inteligente. Sin nube.
+**06/12/2026:** base alineada con la demo de gimnasios actual (V27.x): barra por secciones con íconos, «¿Qué querés hacer?», paneles y botones grandes, vista de celular con barra inferior, kit de edición y borrado con deshacer, Atención al cliente con Hoy, Agenda y Pipeline, rediseño de Inventario, Caja y Mermas, Vender con fotos, canchas/turnos, tienda y «Mi cuenta», videos de ejercicios ampliados. Mantiene la marca de Movimiento Inteligente. Sin nube.
 
-**V29.1 (2026-11-13):** base Sistema VB V26.71 completa (centro de canales con un clic en Atención al cliente, cobros digitales compactos), panel de negocio ordenado en el celular, cabecera no fija en móvil, app instalable con la marca propia y sin módulos de reparto.
+**13/11/2026:** base Vincular Business 1.0 completa (centro de canales con un clic en Atención al cliente, cobros digitales compactos), panel de negocio ordenado en el celular, cabecera no fija en móvil, app instalable con la marca propia y sin módulos de reparto.
 
-**V26.71 (2026-11-13):** tarjeta compacta de «Detalle de los cobros digitales».
+**13/11/2026:** tarjeta compacta de «Detalle de los cobros digitales».
 
-**V26.70 (2026-11-12):** Atención al cliente → **🔌 Canales**: los 8 canales (tienda web y chat, WhatsApp Business, Instagram, Messenger, Telegram, correo, TikTok, Tiendanube) con «⚡ Conectar todo con un clic», asistente Rápido / Integrado y botones publicados para los socios. El modo integrado usa la función `canales` de Sistema VB (AlmacenRAVE/supabase/functions/canales) cuando el sistema trabaja con la nube.
+**12/11/2026:** Atención al cliente → **🔌 Canales**: los 8 canales (tienda web y chat, WhatsApp Business, Instagram, Messenger, Telegram, correo, TikTok, Tiendanube) con «⚡ Conectar todo con un clic», asistente Rápido / Integrado y botones publicados para los socios. El modo integrado usa la función `canales` de Sistema VB (AlmacenRAVE/supabase/functions/canales) cuando el sistema trabaja con la nube.
 
-`fuente/` es una copia de la fuente de Sistema VB (`AlmacenRAVE/fuente`, V26.65) con `p11-gym.js` y el perfil `nc`. Compilar: `cd fuente && python3 build.py nc ../index.html`.
+`fuente/` es una copia de la fuente de Sistema VB (`AlmacenRAVE/fuente`) con `p11-gym.js` y el perfil `nc`. Compilar: `cd fuente && python3 build.py nc ../index.html`.
 
 Desarrollado por **Vincular Business** · Celular (387) 4484132 · https://www.vincularbusiness.com.ar/ · vincularbusiness@gmail.com · *“Tu idea, en buenas manos.”*
 
