@@ -30,7 +30,7 @@
  "id": "./?app=sistema",
  "name": "Movimiento Inteligente · Sistema",
  "short_name": "Mov. Inteligente",
- "description": "Gestión del entrenamiento: socios, cuotas, acceso, clases, rutinas, caja y atención al cliente.",
+ "description": "Gestión del entrenamiento: alumnos, agenda, programas, cobros y caja.",
  "start_url": "./#acceso",
  "orientation": "any",
  "categories": [
@@ -39,16 +39,16 @@
  ],
  "shortcuts": [
   {
-   "name": "Socios",
+   "name": "Agenda",
+   "url": "./#panel/gagenda"
+  },
+  {
+   "name": "Alumnos",
    "url": "./#panel/gsocios"
   },
   {
-   "name": "Acceso",
-   "url": "./#panel/gacceso"
-  },
-  {
-   "name": "Atención al cliente",
-   "url": "./#panel/crm"
+   "name": "Vender",
+   "url": "./#panel/vender"
   }
  ]
 }
