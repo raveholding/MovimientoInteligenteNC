@@ -27,7 +27,7 @@
    "purpose": "maskable"
   }
  ],
- "id": "./?app=sistema",
+ "id": "/?app=sistema&de=vb-demo-movimiento-inteligente-v2",
  "name": "Movimiento Inteligente · Sistema",
  "short_name": "Mov. Inteligente",
  "description": "Gestión del entrenamiento: alumnos, agenda, programas, cobros y caja.",
